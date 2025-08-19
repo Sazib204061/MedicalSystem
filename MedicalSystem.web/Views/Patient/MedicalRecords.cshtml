@@ -1,0 +1,29 @@
+﻿@model List<MedicalRecord>
+
+<h2>My Medical Records</h2>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead class="thead-dark">
+            <tr>
+                <th>Date</th>
+                <th>Doctor</th>
+                <th>Diagnosis</th>
+                <th>Treatment</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var record in Model)
+            {
+                <tr>
+                    <td>@record.RecordDate.ToString("d")</td>
+                    <td>Dr. @record.Doctor.FirstName @record.Doctor.LastName</td>
+                    <td>@record.Diagnosis</td>
+                    <td>@record.Treatment</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary">Back to Dashboard</a>

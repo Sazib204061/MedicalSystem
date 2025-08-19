@@ -1,0 +1,47 @@
+﻿@model List<Appointment>
+
+<h2>My Appointments</h2>
+
+<div class="table-responsive">
+    <table class="table table-striped">
+        <thead class="thead-dark">
+            <tr>
+                <th>Date & Time</th>
+                <th>Doctor</th>
+                <th>Reason</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var appointment in Model)
+            {
+                <tr>
+                    <td>@appointment.AppointmentDate.ToString("f")</td>
+                    <td>Dr. @appointment.Doctor.FirstName @appointment.Doctor.LastName</td>
+                    <td>@appointment.Reason</td>
+                    <td>
+                        <span class="badge @(appointment.Status == "Scheduled" ? "badge-primary" :
+                                          appointment.Status == "Completed" ? "badge-success" : "badge-danger")">
+                            @appointment.Status
+                        </span>
+                    </td>
+                    <td>
+                        @if (appointment.Status == "Scheduled")
+                        {
+                            <form asp-action="CancelAppointment" asp-route-id="@appointment.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-danger"
+                                        onclick="return confirm('Are you sure you want to cancel this appointment?')">
+                                    Cancel
+                                </button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<a asp-action="BookAppointment" class="btn btn-primary">Book New Appointment</a>
+<a asp-action="Index" class="btn btn-secondary">Back to Dashboard</a>

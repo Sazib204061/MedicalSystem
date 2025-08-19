@@ -1,0 +1,61 @@
+﻿@model PatientDashboardViewModel
+
+<h2>Welcome, @User.Identity?.Name!</h2>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h5>Upcoming Appointments</h5>
+            </div>
+            <div class="card-body">
+                @if (Model.UpcomingAppointments.Any())
+                {
+                    <ul class="list-group">
+                        @foreach (var appointment in Model.UpcomingAppointments)
+                        {
+                            <li class="list-group-item">
+                                <strong>@appointment.AppointmentDate.ToString("f")</strong><br>
+                                With Dr. @appointment.Doctor.FirstName @appointment.Doctor.LastName<br>
+                                Reason: @appointment.Reason
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p>No upcoming appointments</p>
+                }
+                <a asp-action="BookAppointment" class="btn btn-success mt-3">Book New Appointment</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header bg-info text-white">
+                <h5>Recent Medical Records</h5>
+            </div>
+            <div class="card-body">
+                @if (Model.RecentRecords.Any())
+                {
+                    <ul class="list-group">
+                        @foreach (var record in Model.RecentRecords)
+                        {
+                            <li class="list-group-item">
+                                <strong>@record.RecordDate.ToString("d")</strong><br>
+                                Diagnosis: @record.Diagnosis<br>
+                                Treated by Dr. @record.Doctor.FirstName @record.Doctor.LastName
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p>No medical records found</p>
+                }
+                <a asp-action="MedicalRecords" class="btn btn-primary mt-3">View All Records</a>
+            </div>
+        </div>
+    </div>
+</div>

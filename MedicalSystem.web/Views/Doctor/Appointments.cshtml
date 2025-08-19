@@ -1,0 +1,34 @@
+﻿@model List<Appointment>
+
+<h2>My Appointments</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Date & Time</th>
+            <th>Patient</th>
+            <th>Reason</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var appointment in Model)
+        {
+            <tr>
+                <td>@appointment.AppointmentDate.ToString("g")</td>
+                <td>@appointment.Patient.FirstName @appointment.Patient.LastName</td>
+                <td>@appointment.Reason</td>
+                <td>@appointment.Status</td>
+                <td>
+                    @if (appointment.Status == "Scheduled")
+                    {
+                        <form asp-action="CompleteAppointment" asp-route-id="@appointment.Id" method="post" style="display:inline">
+                            <button type="submit" class="btn btn-success">Mark Complete</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

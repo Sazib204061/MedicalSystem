@@ -1,0 +1,96 @@
+﻿@model AppointmentViewModel
+
+@{
+    ViewData["Title"] = "Book Appointment";
+}
+
+<h2>Book New Appointment</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="BookAppointment" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="DoctorId" class="control-label"></label>
+                @{
+                    // FIX: Handle null Model.Doctors
+                    var doctorsList = Model.Doctors ?? new List<SelectListItem>();
+                }
+                <select asp-for="DoctorId" asp-items="doctorsList" class="form-control">
+                    <option value="">-- Select Doctor --</option>
+                </select>
+                <span asp-validation-for="DoctorId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="AppointmentDate" class="control-label"></label>
+                <input asp-for="AppointmentDate" class="form-control" />
+                <span asp-validation-for="AppointmentDate" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Reason" class="control-label"></label>
+                <textarea asp-for="Reason" class="form-control" rows="3"></textarea>
+                <span asp-validation-for="Reason" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="Book Appointment" class="btn btn-primary" />
+                <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">
+                <h5>Available Doctors</h5>
+            </div>
+            <div class="card-body">
+                @{
+                    // FIX: Handle null ViewBag.DoctorsList
+                    var doctors = ViewBag.DoctorsList as List<ApplicationUser> ?? new List<ApplicationUser>();
+                }
+
+                @if (doctors.Any())
+                {
+                    <ul class="list-group">
+                        @foreach (var doctor in doctors)
+                        {
+                            <li class="list-group-item">
+                                <strong>Dr. @doctor.FirstName @doctor.LastName</strong><br>
+                                <em>@doctor.Specialization</em><br>
+                                @if (!string.IsNullOrEmpty(doctor.LicenseNumber))
+                                {
+                                    <span>License: @doctor.LicenseNumber</span>
+                                }
+                            </li>
+                        }
+                    </ul>
+                }
+                else
+                {
+                    <p>No doctors available.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        $(function() {
+            // Initialize datetime picker
+            $('#AppointmentDate').datetimepicker({
+                format: 'YYYY-MM-DD HH:mm',
+                minDate: moment().add(1, 'days'),
+                daysOfWeekDisabled: [0] // Disable Sundays
+            });
+        });
+    </script>
+}

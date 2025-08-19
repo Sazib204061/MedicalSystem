@@ -1,0 +1,46 @@
+﻿@model AdminDashboardViewModel
+
+<h2>Admin Dashboard</h2>
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Total Patients</h5>
+                <p class="card-text">@Model.TotalPatients.Count</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Total Doctors</h5>
+                <p class="card-text">@Model.TotalDoctors.Count</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h3 class="mt-4">Recent Appointments</h3>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var appointment in Model.RecentAppointments)
+        {
+            <tr>
+                <td>@appointment.AppointmentDate.ToString("g")</td>
+                <td>@appointment.Patient.FirstName @appointment.Patient.LastName</td>
+                <td>@appointment.Doctor.FirstName @appointment.Doctor.LastName</td>
+                <td>@appointment.Status</td>
+            </tr>
+        }
+    </tbody>
+</table>
